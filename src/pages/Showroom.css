@@ -1,0 +1,38 @@
+.showroom-tabs {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.showroom-tab {
+  padding: 0.6rem 1.25rem;
+  min-height: 44px;
+  background: rgba(28, 28, 34, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.showroom-tab:hover {
+  background: rgba(28, 28, 34, 1);
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.showroom-tab.active {
+  background: #f59e0b;
+  border-color: #f59e0b;
+  color: #121214;
+}
+
+.showroom-empty {
+  padding: 2rem;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.5);
+  background: rgba(28, 28, 34, 0.5);
+  border-radius: 12px;
+  border: 1px dashed rgba(255, 255, 255, 0.1);
+}

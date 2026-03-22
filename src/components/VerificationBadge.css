@@ -1,0 +1,55 @@
+.verified-badge {
+  position: absolute;
+  bottom: -2px;
+  right: -2px;
+  width: 1.1em;
+  height: 1.1em;
+  min-width: 18px;
+  min-height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 2px solid #121214;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+  flex-shrink: 0;
+}
+
+.verified-badge svg {
+  width: 55%;
+  height: 55%;
+}
+
+.verified-badge-gold {
+  background: linear-gradient(135deg, #fbbf24, #f59e0b);
+  color: #1a1a1e;
+}
+
+.verified-badge-silver {
+  background: linear-gradient(135deg, #e2e8f0, #94a3b8);
+  color: #1e293b;
+}
+
+.verified-badge-bronze {
+  background: linear-gradient(135deg, #fcd34d, #d97706);
+  color: #1a1a1e;
+}
+
+/* Sizes for different contexts */
+.verified-badge.verified-badge-sm {
+  width: 0.9em;
+  height: 0.9em;
+  min-width: 14px;
+  min-height: 14px;
+  bottom: -1px;
+  right: -1px;
+}
+
+.verified-badge.verified-badge-lg {
+  width: 1.4em;
+  height: 1.4em;
+  min-width: 24px;
+  min-height: 24px;
+  bottom: -3px;
+  right: -3px;
+}

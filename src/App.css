@@ -1,0 +1,470 @@
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.main {
+  flex: 1;
+  padding: 2rem 1.5rem;
+  max-width: 900px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+@media (min-width: 640px) {
+  .main {
+    padding: 2rem;
+  }
+}
+
+.main:has(.showroom) {
+  max-width: 1100px;
+}
+
+.main .messages-page {
+  max-width: none;
+}
+
+.page-title {
+  margin: 0;
+  font-size: 1.75rem;
+  color: #fff;
+  font-weight: 700;
+}
+
+.feed-subtitle,
+.showroom-subtitle {
+  margin: 0.25rem 0 1.5rem 0;
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.feed-empty {
+  padding: 2rem;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.6);
+  background: rgba(28, 28, 34, 0.5);
+  border-radius: 12px;
+  border: 1px dashed rgba(255, 255, 255, 0.1);
+}
+
+.feed-empty p {
+  margin: 0 0 0.5rem 0;
+}
+
+.feed-empty a {
+  color: #f59e0b;
+  text-decoration: none;
+}
+
+.feed-empty a:hover {
+  text-decoration: underline;
+}
+
+.feed-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.showroom-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+@media (max-width: 480px) {
+  .showroom-grid {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+}
+
+.profiles-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.5rem;
+}
+
+.profiles-page,
+.leaderboard-page {
+  max-width: 600px;
+}
+
+.leaderboard-page .leaderboard {
+  margin-top: 0;
+}
+
+.leaderboard-page-subtitle {
+  margin: 0.25rem 0 1.5rem 0;
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.profile-page {
+  max-width: 900px;
+}
+
+.profile-hero {
+  display: flex;
+  gap: 1.5rem;
+  padding: 1.5rem 2rem;
+  background: rgba(28, 28, 34, 0.8);
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  margin-bottom: 1.5rem;
+}
+
+.profile-avatar-wrap {
+  position: relative;
+  flex-shrink: 0;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.profile-avatar-wrap.has-frame {
+  padding: 3px;
+  border-radius: 50%;
+  box-sizing: content-box;
+}
+
+.profile-avatar-wrap.has-frame .profile-avatar {
+  display: block;
+  border-radius: 50%;
+}
+
+.profile-avatar {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.profile-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.profile-name-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 0.25rem;
+}
+
+.profile-actions-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.profile-follow-btn {
+  padding: 0.4rem 1rem;
+  min-height: 44px;
+  min-width: 100px;
+  background: #f59e0b;
+  color: #121214;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: opacity 0.2s, background 0.2s;
+}
+
+.profile-follow-btn:hover {
+  opacity: 0.9;
+}
+
+.profile-follow-btn.following {
+  background: rgba(255, 255, 255, 0.15);
+  color: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.profile-follow-btn.following:hover {
+  background: rgba(239, 68, 68, 0.2);
+  border-color: #ef4444;
+  color: #ef4444;
+}
+
+.profile-name {
+  margin: 0;
+  font-size: 1.75rem;
+  color: #fff;
+}
+
+.profile-message-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.4rem 1rem;
+  min-height: 44px;
+  background: #f59e0b;
+  color: #121214;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 8px;
+  transition: opacity 0.2s;
+}
+
+.profile-message-btn:hover {
+  opacity: 0.9;
+}
+
+.profile-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.6rem;
+  background: rgba(251, 191, 36, 0.2);
+  border: 1px solid rgba(251, 191, 36, 0.5);
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #fbbf24;
+}
+
+.profile-badge:not([title*="Champion"]) {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.profile-username {
+  margin: 0 0 0.5rem 0;
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.profile-bio {
+  margin: 0 0 1rem 0;
+  color: rgba(255, 255, 255, 0.85);
+  line-height: 1.5;
+}
+
+.profile-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 1.5rem;
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.profile-stats .profile-rank {
+  color: #f59e0b;
+  font-weight: 700;
+}
+
+.profile-stats .profile-score {
+  color: #22c55e;
+  font-weight: 700;
+}
+
+.section-title {
+  margin: 0 0 1.25rem 0;
+  font-size: 1.25rem;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.profile-avatar-edit {
+  margin-bottom: 1rem;
+}
+
+.avatar-edit-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-width: 320px;
+}
+
+.avatar-edit-input {
+  padding: 0.5rem 0.75rem;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  color: #fff;
+  font-size: 0.95rem;
+}
+
+.avatar-edit-input:focus {
+  outline: none;
+  border-color: #f59e0b;
+}
+
+.avatar-edit-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.avatar-edit-btn,
+.avatar-edit-cancel {
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.avatar-edit-btn {
+  background: #f59e0b;
+  color: #121214;
+  border: none;
+}
+
+.avatar-edit-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.avatar-edit-cancel {
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.avatar-edit-trigger {
+  padding: 0.5rem 1rem;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px dashed rgba(255, 255, 255, 0.25);
+  border-radius: 8px;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.avatar-edit-trigger:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: #f59e0b;
+  color: #f59e0b;
+}
+
+.profile-three-col {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+@media (max-width: 768px) {
+  .profile-three-col {
+    grid-template-columns: 1fr;
+  }
+}
+
+.profile-col {
+  min-width: 0;
+}
+
+.profile-page .shop {
+  width: 100%;
+  min-width: 0;
+  position: static;
+  padding: 0.75rem;
+}
+
+.profile-page .shop .shop-title {
+  font-size: 0.95rem;
+  margin-bottom: 0.15rem;
+}
+
+.profile-page .shop .shop-subtitle {
+  font-size: 0.7rem;
+  margin-bottom: 0.6rem;
+}
+
+.profile-page .shop .shop-items {
+  gap: 0.4rem;
+}
+
+.profile-page .shop .shop-item {
+  padding: 0.4rem 0.5rem;
+  gap: 0.4rem;
+}
+
+.profile-page .shop .shop-item-icon {
+  font-size: 1rem;
+}
+
+.profile-page .shop .shop-item-name {
+  font-size: 0.75rem;
+}
+
+.profile-page .shop .shop-item-desc {
+  font-size: 0.6rem;
+}
+
+.profile-page .shop .shop-item-req {
+  font-size: 0.6rem;
+  margin-top: 0.2rem;
+}
+
+.profile-page .shop .shop-item-btn {
+  padding: 0.25rem 0.45rem;
+  font-size: 0.65rem;
+}
+
+.profile-page .monthly-goals {
+  padding: 0.75rem 1rem;
+  margin-top: 0;
+}
+
+.profile-page .monthly-goals .goals-title {
+  font-size: 0.95rem;
+}
+
+.profile-page .monthly-goals .goals-month {
+  font-size: 0.7rem;
+  margin-bottom: 0.6rem;
+}
+
+.profile-page .monthly-goals .goals-stats {
+  font-size: 0.75rem;
+  margin-bottom: 0.6rem;
+  padding: 0.4rem 0;
+}
+
+.profile-page .monthly-goals .goals-list {
+  gap: 0.4rem;
+}
+
+.profile-page .monthly-goals .goal-item {
+  padding: 0.5rem 0.65rem;
+  gap: 0.5rem;
+}
+
+.profile-page .monthly-goals .goal-icon {
+  font-size: 1rem;
+}
+
+.profile-page .monthly-goals .goal-name {
+  font-size: 0.8rem;
+}
+
+.profile-page .monthly-goals .goal-desc,
+.profile-page .monthly-goals .goal-reward {
+  font-size: 0.65rem;
+}
+
+
+.profile-posts {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-top: 0.25rem;
+}
+
+.profile-page a {
+  color: #f59e0b;
+  text-decoration: none;
+}
+
+.profile-page a:hover {
+  text-decoration: underline;
+}
